@@ -2274,36 +2274,112 @@ function schermataErrore(msg){
 </script>
 
 <!-- ===================== HALLOWEEN 🎃 (temporaneo) =====================
-     Decorazioni solo grafiche: non toccano il gioco né i click.
-     Si spengono da sole lunedì 2 novembre 2026 alle 00:00 (ora italiana).
-     Per toglierle del tutto: cancella da qui fino a "FINE HALLOWEEN".
+     Tema horror + decorazioni + caccia alle 10 zucche (solo sito: Home,
+     Giornate, Statistiche). Non tocca il gioco né i dati.
+     Si spegne da solo lunedì 2 novembre 2026 alle 00:00 (ora italiana).
+     Per toglierlo del tutto: cancella da qui fino a "FINE HALLOWEEN".
      ===================================================================== -->
 <style>
+/* ---------- palette horror (attiva solo con html.halloween) ---------- */
+html.halloween{
+  --bosco:#2a0a10;--bosco-2:#12040a;--bosco-3:#4a0f18;
+  --oro:#ff7518;--oro-2:#ffa24c;--crema:#efe3d0;--crema-2:#3a2228;
+  --inch:#efe3d0;--rosso:#e0232d;--blu:#7a4bbd;--verde:#86c21a;--grigio:#a8968c;
+}
+html.halloween body{background:#0a0507;color:var(--inch);min-height:100vh;position:relative}
+html.halloween body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(140,10,20,.22),transparent 55%),
+             radial-gradient(ellipse at 50% 120%,rgba(255,117,24,.10),transparent 60%),
+             radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+html.halloween #app,html.halloween .shell{position:relative;z-index:1}
+html.halloween .card{background:#150a0e;border-color:#3a2228;box-shadow:0 0 0 1px rgba(224,35,45,.06),0 8px 26px rgba(0,0,0,.45)}
+html.halloween .search,html.halloween .inp,html.halloween .selbox{background:#1d1014;color:var(--inch);border-color:#4a2a31}
+html.halloween .btn--ghost{color:var(--inch)}
+html.halloween .btn--ghost:hover{background:#24131a}
+html.halloween .pick:hover{background:rgba(255,117,24,.09)}
+html.halloween .fa--b{color:var(--crema)}
+html.halloween .tvModal__card{background:#150a0e;border:1px solid #4a1a22}
+html.halloween [style*="background:var(--crema)"]{background:#1d1014!important}
+html.halloween [style*="background:#fff"]{background:#150a0e!important}
+html.halloween .gio,html.halloween .errbox{background:#150a0e;border-color:#3a2228}
+html.halloween .gio__n,html.halloween .gio__b strong,html.halloween .sf__sq--win,html.halloween .pubbl__n{color:#ffa24c}
+html.halloween .sf,html.halloween .hint code,html.halloween .fld input,html.halloween .fld textarea,html.halloween .modal__card{background:#1d1014;color:var(--inch)}
+html.halloween .btn--oro,html.halloween .turno--tuo{box-shadow:0 0 18px rgba(255,117,24,.35)}
+html.halloween h1.title,html.halloween .cop__t,html.halloween .tv__t,html.halloween .copModal__t{
+  font-family:"Creepster","Bodoni Moda",Georgia,serif;font-weight:400;letter-spacing:.03em;
+  color:#ff8a2a;text-shadow:0 0 12px rgba(255,90,0,.45),0 3px 0 #4a0f18;animation:hwFlicker 7s infinite}
+html.halloween .eyebrow{color:#e0232d}
+@keyframes hwFlicker{0%,100%,8%,11%,60%{opacity:1}9%{opacity:.35}10%{opacity:.85}61%{opacity:.6}62%{opacity:1}}
+html.halloween .cop__t::after{content:" 🦇";font-size:.6em}
+html.halloween .tv__t::after{content:" 🕸️";font-size:.6em}
+html.halloween ::selection{background:#e0232d;color:#fff}
+
+/* ---------- decorazioni ---------- */
 .hw{position:fixed;pointer-events:none;z-index:55;user-select:none}
 .hw svg{display:block;width:100%;height:auto}
-.hw--spider svg,.hw--hat svg{filter:drop-shadow(0 0 1.5px rgba(243,241,232,.9))}
-.hw--web-l{top:0;left:0;width:150px}
-.hw--web-r{top:0;right:0;width:150px;transform:scaleX(-1)}
-.hw--spider{top:0;width:26px;animation:hwBob 5s ease-in-out infinite;transform-origin:top center}
-.hw--spider .hw__thread{width:1px;margin:0 auto;background:rgba(110,107,94,.65)}
+.hw--spider svg,.hw--hat svg{filter:drop-shadow(0 0 2px rgba(255,140,60,.8))}
+.hw--web-l{top:0;left:0;width:170px}
+.hw--web-r{top:0;right:0;width:170px;transform:scaleX(-1)}
+.hw--spider{top:0;width:28px;animation:hwBob 5s ease-in-out infinite}
+.hw--spider .hw__thread{width:1px;margin:0 auto;background:rgba(239,227,208,.45)}
 .hw--s1{left:13%}.hw--s1 .hw__thread{height:90px}
-.hw--s2{right:22%;animation-delay:-2.2s;animation-duration:6.5s}.hw--s2 .hw__thread{height:150px}
-@keyframes hwBob{0%,100%{transform:translateY(-14px)}50%{transform:translateY(10px)}}
-.hw--pump{bottom:10px;left:12px;font-size:46px;line-height:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
-.hw--pump2{bottom:8px;left:62px;font-size:30px;line-height:1}
-.hw--hat{bottom:12px;right:14px;width:64px;transform:rotate(-10deg)}
-.hw--bat{top:70px;left:-60px;font-size:26px;animation:hwFly 22s linear infinite}
-.hw--bat2{top:130px;animation-delay:-11s;animation-duration:28s;font-size:18px}
-@keyframes hwFly{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(28vw) translateY(-25px)}50%{transform:translateX(56vw) translateY(15px)}75%{transform:translateX(84vw) translateY(-20px)}100%{transform:translateX(115vw) translateY(0)}}
-html.halloween .cop__t::after{content:" 🎃";font-size:.7em}
-html.halloween .tv__t::after{content:" 🕸️";font-size:.6em}
+.hw--s2{right:22%;animation-delay:-2.2s;animation-duration:6.5s}.hw--s2 .hw__thread{height:170px}
+.hw--s3{left:47%;animation-delay:-1s;animation-duration:8s}.hw--s3 .hw__thread{height:55px}
+@keyframes hwBob{0%,100%{transform:translateY(-14px)}50%{transform:translateY(12px)}}
+.hw--drip{top:0;left:0;right:0;height:60px;z-index:54;transition:top .2s}
+.hw--drip svg{width:100%;height:60px}
+.hw--drip .d{animation:hwDrip 6s ease-in infinite;transform-origin:top}
+@keyframes hwDrip{0%{transform:scaleY(.3)}70%{transform:scaleY(1)}100%{transform:scaleY(1)}}
+.hw--fog{left:-20%;right:-20%;bottom:-40px;height:220px;z-index:53;opacity:.55;
+  background:radial-gradient(ellipse at 20% 70%,rgba(200,190,210,.25),transparent 60%),
+             radial-gradient(ellipse at 60% 80%,rgba(200,190,210,.22),transparent 55%),
+             radial-gradient(ellipse at 90% 70%,rgba(200,190,210,.2),transparent 60%);
+  filter:blur(8px);animation:hwFog 30s ease-in-out infinite alternate}
+@keyframes hwFog{to{transform:translateX(12%)}}
+.hw--flash{inset:0;z-index:58;background:#dfe6ff;opacity:0;animation:hwFlash 13s infinite}
+@keyframes hwFlash{0%,92%,100%{opacity:0}93%{opacity:.18}94%{opacity:0}95.5%{opacity:.12}96.5%{opacity:0}}
+.hw--eyes{width:34px;height:12px;display:flex;justify-content:space-between;animation:hwBlink 6s infinite}
+.hw--eyes i{width:10px;height:10px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 10px #ff2a2a,0 0 20px rgba(255,0,0,.6);display:block}
+.hw--e1{left:2.5%;top:46%}.hw--e2{right:3%;top:68%;animation-delay:-3s;transform:scale(.7)}
+@keyframes hwBlink{0%,44%,48%,100%{opacity:1}46%{opacity:0}70%{opacity:.2}}
+.hw--deco{bottom:10px;left:12px;font-size:40px;line-height:1;filter:drop-shadow(0 0 8px rgba(255,120,30,.6))}
+.hw--hat{bottom:12px;right:14px;width:62px;transform:rotate(-10deg)}
+.hw--bat{top:70px;left:-60px;font-size:28px;animation:hwFly 18s linear infinite}
+.hw--bat2{top:140px;animation-delay:-7s;animation-duration:24s;font-size:18px}
+.hw--bat3{top:230px;animation-delay:-14s;animation-duration:15s;font-size:22px}
+@keyframes hwFly{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(28vw) translateY(-30px)}50%{transform:translateX(56vw) translateY(20px)}75%{transform:translateX(84vw) translateY(-25px)}100%{transform:translateX(118vw) translateY(0)}}
+
+/* ---------- caccia alle zucche ---------- */
+#hwHunt{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:57;overflow:hidden}
+.hwZ{position:absolute;pointer-events:auto;cursor:pointer;font-size:28px;line-height:1;padding:4px;border:0;background:none;
+  transform:translate(-50%,-50%);animation:hwWob 3.2s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,120,30,.55));transition:transform .15s}
+.hwZ:hover{transform:translate(-50%,-50%) scale(1.3)}
+.hwZ--pop{animation:hwPop .6s forwards;pointer-events:none}
+@keyframes hwWob{0%,100%{rotate:-8deg}50%{rotate:8deg}}
+@keyframes hwPop{0%{transform:translate(-50%,-50%) scale(1);opacity:1}60%{transform:translate(-50%,-90%) scale(1.8);opacity:1}100%{transform:translate(-50%,-120%) scale(.2);opacity:0}}
+.hwPlus{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font:700 18px/1 "JetBrains Mono",monospace;color:#ffa24c;
+  text-shadow:0 0 8px #ff5a00;animation:hwPlus 1s forwards}
+@keyframes hwPlus{to{transform:translate(-50%,-260%);opacity:0}}
+#hwBadge{position:fixed;right:14px;bottom:84px;z-index:59;background:#12040a;color:#efe3d0;border:1px solid #ff7518;border-radius:22px;
+  padding:7px 13px;font:600 13px/1 "Archivo",system-ui,sans-serif;box-shadow:0 0 16px rgba(255,117,24,.35);cursor:pointer}
+#hwBadge b{color:#ffa24c;font-family:"JetBrains Mono",monospace}
+#hwBadge.hwBump{animation:hwBump .5s}
+@keyframes hwBump{50%{transform:scale(1.25)}}
+.hwBox{position:fixed;inset:0;z-index:300;background:rgba(5,0,2,.82);display:flex;align-items:center;justify-content:center;padding:20px}
+.hwBox__c{background:#12040a;border:1px solid #ff7518;border-radius:10px;max-width:420px;width:100%;padding:26px 24px;text-align:center;color:#efe3d0;
+  box-shadow:0 0 40px rgba(255,90,0,.35)}
+.hwBox__t{font-family:"Creepster",Georgia,serif;font-size:42px;line-height:1;color:#ff8a2a;margin:6px 0 10px;text-shadow:0 0 14px rgba(255,90,0,.6)}
+.hwBox__p{margin:0 0 18px;color:#cdbfae;font-size:15px;line-height:1.5}
+.hwBox button{background:#ff7518;color:#12040a;border:0;border-radius:4px;padding:10px 20px;font:600 14px "Archivo",sans-serif;cursor:pointer}
+.hwBox__big{font-size:54px;line-height:1}
 @media(max-width:700px){
-  .hw--web-l,.hw--web-r{width:95px}
-  .hw--pump{font-size:34px}.hw--pump2{display:none}
-  .hw--hat{width:46px}
-  .hw--s2,.hw--bat2{display:none}
+  .hw--web-l,.hw--web-r{width:100px}
+  .hw--deco{font-size:30px}.hw--hat{width:44px}
+  .hw--s2,.hw--s3,.hw--bat2,.hw--e2{display:none}
+  .hwZ{font-size:26px}
+  #hwBadge{bottom:66px;right:10px}
 }
-@media (prefers-reduced-motion:reduce){.hw--bat{display:none}}
+@media (prefers-reduced-motion:reduce){.hw--bat,.hw--flash,.hw--fog{display:none}}
 </style>
 <script>
 (function(){
@@ -2311,42 +2387,147 @@ html.halloween .tv__t::after{content:" 🕸️";font-size:.6em}
   if (Date.now() >= FINE.getTime()) return;
   document.documentElement.classList.add('halloween');
 
-  var web = '<svg viewBox="0 0 150 150" fill="none" stroke="rgba(110,107,94,.55)" stroke-width="1.2">'
+  /* font horror per i titoli */
+  var fl = document.createElement('link'); fl.rel = 'stylesheet';
+  fl.href = 'https://fonts.googleapis.com/css2?family=Creepster&display=swap';
+  document.head.appendChild(fl);
+
+  var web = '<svg viewBox="0 0 150 150" fill="none" stroke="rgba(239,227,208,.35)" stroke-width="1.2">'
     + '<path d="M0 0L150 0M0 0L0 150M0 0L140 60M0 0L105 105M0 0L60 140"/>'
     + '<path d="M38 0Q32 14 36 15Q26 24 15 32Q14 35 0 38"/>'
     + '<path d="M76 0Q64 28 72 31Q52 48 30 63Q28 70 0 76"/>'
     + '<path d="M116 0Q98 42 110 47Q80 72 46 96Q42 106 0 116"/></svg>';
-
-  var spider = '<svg viewBox="0 0 26 26"><g stroke="#15150F" stroke-width="1.4" fill="none" stroke-linecap="round">'
+  var spider = '<svg viewBox="0 0 26 26"><g stroke="#0a0507" stroke-width="1.4" fill="none" stroke-linecap="round">'
     + '<path d="M9 11L3 6M9 13L2 13M9 15L3 20M17 11L23 6M17 13L24 13M17 15L23 20"/></g>'
-    + '<ellipse cx="13" cy="14" rx="5" ry="6" fill="#15150F"/><circle cx="13" cy="8" r="3.2" fill="#15150F"/>'
-    + '<circle cx="11.8" cy="7.6" r=".8" fill="#D6A31A"/><circle cx="14.2" cy="7.6" r=".8" fill="#D6A31A"/></svg>';
-
-  var hat = '<svg viewBox="0 0 64 56"><path d="M30 2C26 14 22 26 18 40L46 40C40 30 38 18 44 10C38 10 34 6 30 2Z" fill="#15150F"/>'
-    + '<rect x="19" y="33" width="27" height="6" fill="#D6A31A"/><rect x="29" y="32" width="7" height="8" fill="none" stroke="#15150F" stroke-width="1.5"/>'
-    + '<ellipse cx="32" cy="45" rx="31" ry="8" fill="#15150F"/></svg>';
+    + '<ellipse cx="13" cy="14" rx="5" ry="6" fill="#0a0507"/><circle cx="13" cy="8" r="3.2" fill="#0a0507"/>'
+    + '<circle cx="11.8" cy="7.6" r=".9" fill="#ff2a2a"/><circle cx="14.2" cy="7.6" r=".9" fill="#ff2a2a"/></svg>';
+  var hat = '<svg viewBox="0 0 64 56"><path d="M30 2C26 14 22 26 18 40L46 40C40 30 38 18 44 10C38 10 34 6 30 2Z" fill="#0a0507"/>'
+    + '<rect x="19" y="33" width="27" height="6" fill="#ff7518"/><rect x="29" y="32" width="7" height="8" fill="none" stroke="#0a0507" stroke-width="1.5"/>'
+    + '<ellipse cx="32" cy="45" rx="31" ry="8" fill="#0a0507"/></svg>';
+  /* colature di sangue lungo il bordo alto */
+  var drip = '<svg viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 0H1000V6H0Z" fill="#7a0a12"/>';
+  [40,110,190,265,340,430,505,590,660,745,820,905,965].forEach(function(x,i){
+    var h = 14 + (i*37 % 40), w = 5 + (i % 3) * 2;
+    drip += '<g class="d" style="animation-delay:-' + (i*0.9).toFixed(1) + 's"><path d="M' + (x-w) + ' 4Q' + x + ' ' + h + ' ' + (x-w/2) + ' ' + (h+4) + 'A' + w + ' ' + w + ' 0 1 0 ' + (x+w/2) + ' ' + (h+4) + 'Q' + x + ' ' + h + ' ' + (x+w) + ' 4Z" fill="#7a0a12"/></g>';
+  });
+  drip += '</svg>';
 
   var pezzi = [
+    ['hw hw--fog',''], ['hw hw--flash',''], ['hw hw--drip', drip],
     ['hw hw--web-l', web], ['hw hw--web-r', web],
     ['hw hw--spider hw--s1', '<div class="hw__thread"></div>' + spider],
     ['hw hw--spider hw--s2', '<div class="hw__thread"></div>' + spider],
-    ['hw hw--bat', '🦇'], ['hw hw--bat hw--bat2', '🦇'],
-    ['hw hw--pump', '🎃'], ['hw hw--pump2', '🎃'],
-    ['hw hw--hat', hat]
+    ['hw hw--spider hw--s3', '<div class="hw__thread"></div>' + spider],
+    ['hw hw--bat', '🦇'], ['hw hw--bat hw--bat2', '🦇'], ['hw hw--bat hw--bat3', '🦇'],
+    ['hw hw--eyes hw--e1', '<i></i><i></i>'], ['hw hw--eyes hw--e2', '<i></i><i></i>'],
+    ['hw hw--deco', '💀🕯️'], ['hw hw--hat', hat]
   ];
+
+  /* ---------- caccia alle zucche ----------
+     10 zucche, ognuna legata a una sezione del sito e a un punto della
+     pagina (top/left in % dell'altezza e larghezza totale: alcune vanno
+     cercate scorrendo). Le zucche trovate restano salvate nel browser. */
+  var ZUCCHE = [
+    {id:1,  sez:'home',        top:12, left:88},
+    {id:2,  sez:'home',        top:38, left:4},
+    {id:3,  sez:'home',        top:63, left:71},
+    {id:4,  sez:'home',        top:91, left:22},
+    {id:5,  sez:'giornate',    top:18, left:9},
+    {id:6,  sez:'giornate',    top:52, left:94},
+    {id:7,  sez:'giornate',    top:86, left:57},
+    {id:8,  sez:'statistiche', top:24, left:62},
+    {id:9,  sez:'statistiche', top:58, left:6},
+    {id:10, sez:'statistiche', top:93, left:90}
+  ];
+  var CHIAVE = 'fantabun_zucche_2026';
+  var trovate = [];
+  try { trovate = JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch(e){}
+  function salva(){ try { localStorage.setItem(CHIAVE, JSON.stringify(trovate)); } catch(e){} }
+  /* la caccia esiste solo nel sito (index.html), non nella pagina dell'asta */
+  var sito = typeof tabCorrente === 'function';
+  function sezione(){ try { return tabCorrente().id; } catch(e){ return null; } }
+
+  var layer, badge, sezAttiva = null;
+  function aggiornaBadge(bump){
+    if (!badge) return;
+    badge.innerHTML = '🎃 <b>' + trovate.length + '/10</b>' + (trovate.length >= 10 ? ' ✓' : '');
+    if (bump){ badge.classList.remove('hwBump'); void badge.offsetWidth; badge.classList.add('hwBump'); }
+  }
+  function mostraZucche(){
+    sezAttiva = sezione();
+    layer.innerHTML = '';
+    ZUCCHE.forEach(function(z){
+      if (z.sez !== sezAttiva || trovate.indexOf(z.id) >= 0) return;
+      var b = document.createElement('button');
+      b.className = 'hwZ'; b.textContent = '🎃'; b.setAttribute('aria-label','Zucca nascosta');
+      b.style.top = z.top + '%'; b.style.left = z.left + '%';
+      b.style.animationDelay = (-z.id * 0.4) + 's';
+      b.onclick = function(ev){ ev.stopPropagation(); prendi(z, b); };
+      layer.appendChild(b);
+    });
+  }
+  function prendi(z, b){
+    if (trovate.indexOf(z.id) >= 0) return;
+    trovate.push(z.id); salva();
+    b.classList.add('hwZ--pop');
+    var p = document.createElement('div'); p.className = 'hwPlus';
+    p.style.top = b.style.top; p.style.left = b.style.left; p.textContent = trovate.length + '/10';
+    layer.appendChild(p);
+    setTimeout(function(){ b.remove(); p.remove(); }, 1000);
+    aggiornaBadge(true);
+    if (trovate.length === 10) setTimeout(finale, 700);
+  }
+  function box(html){
+    var d = document.createElement('div'); d.className = 'hwBox';
+    d.innerHTML = '<div class="hwBox__c">' + html + '<button>Chiudi</button></div>';
+    d.onclick = function(e){ if (e.target === d || e.target.tagName === 'BUTTON') d.remove(); };
+    document.body.appendChild(d);
+  }
+  function finale(){
+    box('<div class="hwBox__big">🎃🦇🎃</div><div class="hwBox__t">Missione completata</div>'
+      + '<p class="hwBox__p">Hai trovato tutte e 10 le zucche nascoste nel Fantabun. Dolcetto meritato!</p>');
+  }
+  function istruzioni(){
+    var n = trovate.length;
+    box('<div class="hwBox__big">🎃</div><div class="hwBox__t">Caccia alle zucche</div>'
+      + '<p class="hwBox__p">' + (n >= 10 ? 'Le hai trovate tutte: missione completata!'
+        : 'Ci sono <b>10 zucche</b> nascoste nelle sezioni <b>Home</b>, <b>Giornate</b> e <b>Statistiche</b>, in qualsiasi punto della pagina: scorri bene fino in fondo. Cliccale per raccoglierle.<br><br>Ne hai trovate <b>' + n + '</b> su 10.')
+      + '</p>');
+  }
+
   function metti(){
     pezzi.forEach(function(p){
       var d = document.createElement('div');
       d.className = p[0]; d.setAttribute('aria-hidden','true'); d.innerHTML = p[1];
       document.body.appendChild(d);
     });
+    /* le colature partono dal bordo inferiore della barra in alto */
+    function posDrip(){
+      var d = document.querySelector('.hw--drip'); if (!d) return;
+      var bar = [].slice.call(document.querySelectorAll('.proto,nav,header,.nav')).find(function(e){
+        var r = e.getBoundingClientRect(); return r.height > 0 && r.top <= 1 && getComputedStyle(e).position.match(/sticky|fixed/);
+      });
+      d.style.top = (bar ? Math.round(bar.getBoundingClientRect().bottom) : 0) + 'px';
+    }
+    posDrip(); setInterval(posDrip, 400);
+    if (!sito) return;
+    layer = document.createElement('div'); layer.id = 'hwHunt';
+    document.body.appendChild(layer);
+    badge = document.createElement('button'); badge.id = 'hwBadge'; badge.title = 'Caccia alle zucche';
+    badge.onclick = istruzioni;
+    document.body.appendChild(badge);
+    aggiornaBadge(false);
+    mostraZucche();
+    /* il sito cambia sezione senza ricaricare: controllo e riposiziono */
+    setInterval(function(){ if (sezione() !== sezAttiva) mostraZucche(); }, 400);
+    try { if (!localStorage.getItem(CHIAVE + '_intro')){ localStorage.setItem(CHIAVE + '_intro','1'); setTimeout(istruzioni, 900); } } catch(e){}
   }
   if (document.body) metti(); else document.addEventListener('DOMContentLoaded', metti);
 
-  /* a mezzanotte di lunedì le decorazioni spariscono anche a pagina già aperta */
+  /* a mezzanotte di lunedì sparisce tutto anche a pagina già aperta */
   setTimeout(function(){
     document.documentElement.classList.remove('halloween');
-    document.querySelectorAll('.hw').forEach(function(e){ e.remove(); });
+    document.querySelectorAll('.hw,#hwHunt,#hwBadge,.hwBox').forEach(function(e){ e.remove(); });
   }, FINE.getTime() - Date.now());
 })();
 </script>
