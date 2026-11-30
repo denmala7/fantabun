@@ -818,6 +818,276 @@ caricaGiornate().then(()=>{const n=location.hash.split('/')[1];if(n)setTimeout((
 verificaRedattore();
 </script>
 
+<!-- ===================== AVVENTO 🎄 (temporaneo) =====================
+     Calendario dell'avvento, solo da guardare: aggiunge il tab «Avvento»
+     con 25 caselle (1–25 dicembre), si apre una casella al giorno.
+     Non scrive nulla sul database: le statistiche si calcolano dalle
+     giornate già commentate (tabella "commento").
+     Attivo dal 1° dicembre 2026 al 7 gennaio 2027 (ora italiana), poi sparisce.
+     ANTEPRIMA=true: tab sempre visibile e selettore del giorno simulato.
+     Prima di pubblicare: ANTEPRIMA=false e testi degli admin in AV_CASELLE.
+     Per toglierlo del tutto: cancella da qui fino a "FINE AVVENTO".
+     ===================================================================== -->
+<style>
+.av{max-width:1100px;margin:0 auto;padding:26px 20px 90px}
+.av__hd{text-align:center;margin-bottom:22px}
+.av__hd .title{margin-top:4px}
+.av__fest{font-size:22px;letter-spacing:.3em;margin-top:6px}
+.av__prev{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin:0 auto 20px;padding:10px 14px;border:1px dashed var(--oro);border-radius:6px;background:#fff;max-width:640px;font-size:13px}
+.av__prev b{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--oro)}
+.av__prev select,.av__prev button{background:var(--crema);border:1px solid var(--crema-2);border-radius:3px;padding:4px 8px;font-size:13px}
+.av__grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:760px;margin:0 auto}
+@media(max-width:760px){.avD--vista .avD__k{display:none}.av__grid{gap:8px}.av{padding:18px 12px 60px}}
+.avD{position:relative;aspect-ratio:1/1.08;border-radius:8px;background:var(--bosco);color:var(--crema);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;overflow:hidden;border:1px solid var(--bosco-3);transition:transform .15s,box-shadow .15s}
+.avD::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(214,163,26,.35);border-radius:5px;pointer-events:none}
+.avD__n{font-family:var(--display);font-size:clamp(26px,4vw,40px);font-weight:700;line-height:1;color:var(--oro-2)}
+.avD__i{font-size:18px}
+.avD__k{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;max-width:92%;text-align:center;line-height:1.25}
+.avD--ok{cursor:pointer}
+.avD--ok:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(13,42,25,.25)}
+.avD--oggi{background:var(--bosco-3);box-shadow:0 0 0 2px var(--oro)}
+.avD--vista{background:var(--crema-2);color:var(--bosco);border-color:var(--crema-2)}
+.avD--vista .avD__n{color:var(--bosco)}
+.avD--chiusa{cursor:not-allowed;background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 8px,transparent 8px 16px),var(--bosco-2)}
+.avD--chiusa .avD__n{opacity:.45}
+.av__note{text-align:center;color:var(--grigio);font-size:13px;margin-top:18px}
+.avM{position:fixed;inset:0;z-index:80;background:rgba(13,42,25,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.avM__c{position:relative;background:#fff;border-radius:10px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:22px 22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.avM__x{position:absolute;top:8px;right:12px;font-size:26px;line-height:1;color:var(--grigio)}
+.avM__t{font-family:var(--display);font-size:26px;font-weight:700;margin:4px 0 10px;line-height:1.1}
+.avM__big{font-family:var(--display);font-size:34px;font-weight:700;color:var(--bosco);line-height:1.1;margin:6px 0}
+.avM p{margin:8px 0}
+.avS{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.avS span{padding:4px 9px;border:1px solid var(--crema-2);border-radius:999px;background:var(--crema);font-size:13px}
+.avG{display:block;width:100%;border-radius:8px;margin-top:6px}
+.avL{display:inline-block;margin:4px 0;padding:6px 12px;border-radius:5px;background:var(--bosco);color:var(--crema)!important;text-decoration:none;font-weight:600;font-size:14px}
+.avL:hover{background:var(--bosco-3)}
+.avM__foot{font-size:12px;color:var(--grigio);margin-top:14px;border-top:1px solid var(--crema-2);padding-top:10px}
+.avM__seg{background:repeating-linear-gradient(135deg,rgba(214,163,26,.08) 0 8px,transparent 8px 16px);border:1px dashed var(--oro);border-radius:6px;padding:12px 14px;color:var(--grigio);font-size:14px}
+.avM__club{display:flex;gap:12px;align-items:center;margin:6px 0 10px}
+.avM__club .ml{width:56px;height:56px}
+.avQ{display:grid;gap:8px;margin-top:12px}
+.avQ button{text-align:left;padding:10px 12px;border:1px solid var(--crema-2);border-radius:6px;background:var(--crema);font-weight:500}
+.avQ button:hover{border-color:var(--oro)}
+.avQ .si{background:var(--verde);color:#fff;border-color:var(--verde)}
+.avQ .no{background:var(--rosso);color:#fff;border-color:var(--rosso)}
+</style>
+<script>
+(function(){
+  if (typeof TABS === 'undefined' || typeof render !== 'function') return;  /* solo nel sito, non nell'asta */
+  var ANTEPRIMA = false;
+  var INIZIO = new Date('2026-12-01T00:00:00+01:00');
+  var FINE   = new Date('2027-01-07T00:00:00+01:00');
+  var ora = Date.now();
+  if (!ANTEPRIMA && (ora < INIZIO.getTime() || ora >= FINE.getTime())) return;
+
+  /* Le 25 caselle. tipo: babbo (Babbo Natale segreto) | natale | sondaggio (domanda + link al Google Form nel campo form; vuoto = segnaposto) |
+     gif (fantallenatore + top giocatore: video breve in loop, muto,
+     come una GIF; nel campo gif il percorso, es. 'img/avvento/legralume.mp4'; vuoto = segnaposto) | quiz | stat | club | asta | bonus | pagellone.
+     Le caselle con "testo" vuoto le scrivono gli admin: finché sono vuote
+     mostrano un segnaposto dichiarato (nessun dato inventato). */
+  var AV_CASELLE = [
+    {g:1,  tipo:'babbo', titolo:'Babbo Natale segreto', testo:'Ho ho ho, Fantallenatori! 🎅\nQuest\'anno Babbo Natale ha deciso di affidarsi a voi… ma niente regali da comprare: il dono sarà fatto con le vostre mani e testa (e la vostra cattiveria).\n\nCliccate qui ➡️ https://www.drawnames.it/t/yQcc67o ed estraete il fantallenatore a cui toccherà la vostra cartolina segreta.\n\nLa cartolina può essere quello che volete: una foto, un meme, un disegno, ma anche solo una frase, un aneddoto, un ricordo o un insulto ben confezionato. Non deve essere per forza affettuosa… anzi 😏\n\n📅 La consegna sarà il **15 dicembre**, quando si aprirà la casella con il link per caricare le cartoline: fino a quel giorno avete tempo per prepararvi. E mi raccomando: acqua in bocca!'},
+    {g:2,  tipo:'quiz', contrada:'Oca'},
+    {g:3,  tipo:'sondaggio', domanda:"Chi pensi vincerà il Fantabun?", opzioni:'club', form:'https://forms.gle/7PY3nBLRSxu6swjp8'},
+    {g:4,  tipo:'gif', contrada:'Giraffa', gif:'img/avvento/manzester_city.mp4'},
+    {g:5,  tipo:'gif', contrada:'Nicchio', gif:'img/avvento/legralume.mp4'},
+    {g:6,  tipo:'sondaggio', domanda:"Chi pensi arriverà ultimo?", opzioni:'club', form:'https://forms.gle/VsPpGtNL29b33xxA9'},
+    {g:7,  tipo:'quiz', contrada:'Tartuca'},
+    {g:8,  tipo:'gif', contrada:'Leocorno', gif:'img/avvento/da_rio.mp4'},
+    {g:9,  tipo:'gif', contrada:'Onda', gif:'img/avvento/willwaukee_bucks_fc.mp4'},
+    {g:10, tipo:'gif', contrada:'Oca', gif:'img/avvento/newkirk_plaza.mp4'},
+    {g:11, tipo:'sondaggio', domanda:"Qual è il giocatore più forte attualmente nella rosa di un Fantallenatore?", opzioni:'libera', form:'https://forms.gle/i3VTrkoWVJMsdTz2A'},
+    {g:12, tipo:'quiz', contrada:'Istrice'},
+    {g:13, tipo:'gif', contrada:'Selva', gif:'img/avvento/los_miedosos.mp4'},
+    {g:14, tipo:'sondaggio', domanda:"Qual è il giocatore più scarso nella rosa di un Fantallenatore?", opzioni:'libera', form:'https://forms.gle/iFRLPcbz5cA3nErv6'},
+    {g:15, tipo:'babbo', titolo:'Consegna delle cartoline', testo:'È il momento della consegna! 📬\n\nCaricate la vostra cartolina qui ➡️ https://padlet.com/federicabonalume/babbo-natale-segreto-fantabun-s025my663av76zud1sw4\n\nClicca sul pulsante **Pubblica** in fondo a destra.\n\nDue regole d\'oro:\n1. Nel titolo del post (MATERIA) scrivete da chi e per chi è la cartolina (es. “Da Denis per Legralume”).\n2. Non preoccupatevi se non vedete quelle degli altri: gli elfi le custodiscono fino a Natale 🧝\n\nRitardatari, Babbo Natale vi osserva 👀'},
+    {g:16, tipo:'quiz', contrada:'Giraffa'},
+    {g:17, tipo:'gif', contrada:'Bruco', gif:'img/avvento/i_bagassi.mp4'},
+    {g:18, tipo:'sondaggio', domanda:"Qual è la cosa che odi di più in questo Fantacalcio?", opzioni:'libera', form:'https://forms.gle/YjQ8JJGRkNBxqi2m9'},
+    {g:19, tipo:'gif', contrada:'Tartuca', gif:'img/avvento/los_caninos.mp4'},
+    {g:20, tipo:'quiz', contrada:'Leocorno'},
+    {g:21, tipo:'gif', contrada:'Istrice', gif:'img/avvento/notthingatto_forest.mp4'},
+    {g:22, tipo:'gif', contrada:'Civetta', gif:'img/avvento/avvoltoi.mp4'},
+    {g:23, tipo:'stat', stat:'pdg'},
+    {g:24, tipo:'pagellone', titolo:'I risultati dei sondaggi', testo:'', aiuto:'i risultati dei 5 sondaggi (caselle 3, 6, 11, 14, 18), presi dalle risposte dei Google Form.'},
+    {g:25, tipo:'natale', titolo:'Le cartoline di Natale', testo:'Buon Natale, Fantallenatori! 🎄\n\nGli elfi hanno consegnato tutto: ecco le vostre cartoline segrete ➡️ https://padlet.com/federicabonalume/babbo-natale-segreto-fantabun-s025my663av76zud1sw4\n\nScorretele, ridete, commuovetevi o offendetevi: adesso sapete anche chi ve le ha mandate, quindi preparatevi alle vendette 😏\n\nAuguri dagli Admin del Fantabun! 🎅'}
+  ];
+  /* ordine sparso delle caselle nella griglia, come in un vero calendario */
+  var ORDINE = [7,19,2,14,23,10,4,16,11,1,21,8,25,13,24,5,18,9,3,22,15,6,12,20,17];
+  var ICO = {babbo:'🎅',natale:'✉️',gif:'🎬',sondaggio:'🗳️',intro:'🎄',quiz:'❓',stat:'📊',club:'🛡️',asta:'🔨',bonus:'🎁',pagellone:'⭐'};
+  var NOME = {babbo:'Babbo Natale',natale:'Natale',gif:'GIF',sondaggio:'Sondaggio',intro:'Benvenuti',quiz:'Quiz',stat:'Statistica',club:'Club',asta:'Asta',bonus:'Premio',pagellone:'Risultati'};
+
+  var CHIAVE = 'fantabun_avvento_2026';
+  var viste = [];
+  try { viste = JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch(e){}
+  function salva(){ try { localStorage.setItem(CHIAVE, JSON.stringify(viste)); } catch(e){} }
+
+  var SIM = 25;          /* giorno simulato in anteprima */
+  var APERTA = null;     /* casella aperta nel riquadro */
+  var RISPOSTE = {};     /* quiz: risposta scelta (solo in memoria) */
+
+  function giornoOggi(){
+    if (ANTEPRIMA) return SIM;
+    var d = new Date();
+    if (d.getFullYear() === 2026 && d.getMonth() === 11) return Math.min(d.getDate(), 25);
+    return d.getTime() >= INIZIO.getTime() ? 25 : 0;
+  }
+
+  /* ---------- statistiche dalle giornate commentate ---------- */
+  function n(v){ if (v === null || v === undefined || v === '') return null; var x = Number(String(v).replace(',','.')); return isFinite(x) ? x : null; }
+  function partite(){
+    var out = [];
+    (GIORNATE || []).forEach(function(g){
+      var c = g.contenuto || {}, p = c.partita;
+      if (p && p.casa && p.ospite) out.push({casa:p.casa, ospite:p.ospite, gol:p.gol||[], punti:p.punti||[], mvp:p.mvp, flop:p.flop, n:g.n, pdg:true});
+      (c.altre || []).forEach(function(s){ if (s.casa && s.ospite) out.push({casa:s.casa, ospite:s.ospite, gol:s.gol||[], punti:s.punti||[], n:g.n, pdg:false}); });
+    });
+    return out;
+  }
+  function primi(conta){
+    var max = 0, chi = [];
+    Object.keys(conta).forEach(function(k){ if (conta[k] > max){ max = conta[k]; chi = [k]; } else if (conta[k] === max) chi.push(k); });
+    return {max:max, chi:chi};
+  }
+  function club(c){ return esc(sq(c).club); }
+  function elenco(a){ return a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' e ' + a[a.length-1]; }
+  function risultato(m){ return club(m.casa) + ' ' + m.gol[0] + '–' + m.gol[1] + ' ' + club(m.ospite) + ' (' + m.n + 'ª giornata)'; }
+
+  var STAT = {
+    larga: {titolo:'La vittoria più larga', calc:function(P){
+      var best = null, d = 0;
+      P.forEach(function(m){ var a = n(m.gol[0]), b = n(m.gol[1]); if (a === null || b === null) return; if (Math.abs(a-b) > d){ d = Math.abs(a-b); best = m; } });
+      return best ? {big: best.gol[0] + '–' + best.gol[1], txt: risultato(best) + ': ' + d + ' gol di scarto.'} : null; }},
+    mvp: {titolo:'Il re degli MVP', calc:function(P){
+      var c = {}; P.forEach(function(m){ var k = String(m.mvp || '').trim(); if (k) c[k] = (c[k]||0) + 1; });
+      var r = primi(c); if (!r.max) return null;
+      return {big: esc(elenco(r.chi)), txt: (r.chi.length > 1 ? 'Sono stati' : 'È stato') + ' MVP della partita del giorno ' + r.max + (r.max === 1 ? ' volta.' : ' volte.')}; }},
+    punti: {titolo:'Il record di fantapunti', calc:function(P){
+      var best = null, v = -Infinity, chi = null;
+      P.forEach(function(m){ [0,1].forEach(function(i){ var x = n(m.punti[i]); if (x !== null && x > v){ v = x; best = m; chi = i ? m.ospite : m.casa; } }); });
+      return best ? {big: String(v).replace('.',','), txt: club(chi) + ' in ' + risultato(best) + '.'} : null; }},
+    flop: {titolo:'Il flop più ricorrente', calc:function(P){
+      var c = {}; P.forEach(function(m){ var k = String(m.flop || '').trim(); if (k) c[k] = (c[k]||0) + 1; });
+      var r = primi(c); if (!r.max) return null;
+      return {big: esc(elenco(r.chi)), txt: 'Flop della partita del giorno ' + r.max + (r.max === 1 ? ' volta.' : ' volte.') + ' Un regalo che nessuno voleva.'}; }},
+    vittorie: {titolo:'La squadra più vincente', calc:function(P){
+      var c = {}; P.forEach(function(m){ var a = n(m.gol[0]), b = n(m.gol[1]); if (a === null || b === null || a === b) return; var w = a > b ? m.casa : m.ospite; c[w] = (c[w]||0) + 1; });
+      var r = primi(c); if (!r.max) return null;
+      return {big: elenco(r.chi.map(club)), txt: r.max + (r.max === 1 ? ' vittoria' : ' vittorie') + ' nelle sfide commentate.'}; }},
+    pdg: {titolo:'La più vista in prima serata', calc:function(P){
+      var c = {}; P.forEach(function(m){ if (!m.pdg) return; c[m.casa] = (c[m.casa]||0) + 1; c[m.ospite] = (c[m.ospite]||0) + 1; });
+      var r = primi(c); if (!r.max) return null;
+      return {big: elenco(r.chi.map(club)), txt: 'Scelta come partita del giorno ' + r.max + (r.max === 1 ? ' volta.' : ' volte.')}; }}
+  };
+
+  /* ---------- contenuto di una casella ---------- */
+  function segnaposto(c){
+    return '<div class="avM__seg"><b>Da scrivere dagli admin.</b><br>Qui va ' + esc(c.aiuto || 'il testo della casella.') + '</div>';
+  }
+  function conLink(h){ return h.replace(/https?:\/\/[^\s<]+/g, function(u){ var dom = u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]; return '<a class="avL" href="' + u + '" target="_blank" rel="noopener">Apri ' + dom + ' ↗</a>'; }); }
+  function testoAdmin(c){ return c.testo ? conLink(testoHTML(c.testo)) : segnaposto(c); }
+  function altreDue(contrada){
+    var k = Object.keys(SQUADRE), i = k.indexOf(contrada);
+    return [k[(i+3) % k.length], k[(i+7) % k.length]];
+  }
+  function contenuto(c){
+    var eb = '<span class="eyebrow">' + c.g + ' dicembre · ' + NOME[c.tipo] + '</span>';
+    if (c.tipo === 'intro') return eb + '<h2 class="avM__t">Benvenuti nell\'Avvento del Fantabun</h2>'
+      + '<p>Dal 1° al 24 dicembre si apre una casella al giorno: quiz sui club, statistiche della stagione, ricordi dell\'asta e qualche premio speciale.</p>'
+      + '<p>Le caselle future restano chiuse fino al loro giorno. Niente sbirciate. 🎄</p>';
+    if (c.tipo === 'quiz'){
+      var s = SQUADRE[c.contrada]; if (!s) return eb;
+      var motto = String(s.bio || '').split('\n')[0];
+      var opz = [c.contrada].concat(altreDue(c.contrada)).sort(function(a,b){ return SQUADRE[a].club.localeCompare(SQUADRE[b].club); });
+      var r = RISPOSTE[c.g];
+      return eb + '<h2 class="avM__t">Di chi è questo motto?</h2><p class="avM__big" style="font-size:24px">«' + esc(motto) + '»</p>'
+        + '<div class="avQ">' + opz.map(function(o){
+            var cl = r ? (o === c.contrada ? 'si' : (o === r ? 'no' : '')) : '';
+            return '<button class="' + cl + '" data-avq="' + esc(o) + '">' + esc(SQUADRE[o].club) + ' · ' + esc(SQUADRE[o].allenatore) + '</button>'; }).join('') + '</div>'
+        + (r ? '<p style="margin-top:12px"><b>' + (r === c.contrada ? 'Esatto!' : 'No: è ' + esc(s.club) + '.') + '</b> Rileggi la scheda completa nella Home.</p>' : '');
+    }
+    if (c.tipo === 'club'){
+      var t = SQUADRE[c.contrada]; if (!t) return eb;
+      var righe = String(t.bio || '').split('\n');
+      return eb + '<div class="avM__club">' + miniLogo(c.contrada) + '<div><h2 class="avM__t" style="margin:0">' + esc(t.club) + '</h2>'
+        + '<span class="eyebrow" style="color:var(--grigio)">' + esc(t.allenatore) + ' · contrada ' + esc(c.contrada) + '</span></div></div>'
+        + '<p><strong>' + esc(righe[0]) + '</strong></p>' + righe.slice(1).filter(Boolean).map(function(x){ return '<p>' + esc(x) + '</p>'; }).join('');
+    }
+    if (c.tipo === 'gif'){
+      var q = SQUADRE[c.contrada]; if (!q) return eb;
+      return eb + '<div class="avM__club">' + miniLogo(c.contrada) + '<div><h2 class="avM__t" style="margin:0">' + esc(q.club) + '</h2>'
+        + '<span class="eyebrow" style="color:var(--grigio)">' + esc(q.allenatore) + '</span></div></div>'
+        + (c.gif ? '<video class="avG" src="' + esc((typeof VID_INCLUSE !== 'undefined' && VID_INCLUSE[c.gif]) || c.gif) + '" autoplay loop muted playsinline aria-label="' + esc(q.allenatore) + ' con il top giocatore della rosa"></video>'
+                 : '<div class="avM__seg"><b>GIF in arrivo dagli admin.</b><br>Qui va la GIF animata di ' + esc(q.allenatore) + ' con il top giocatore della sua rosa.</div>');
+    }
+    if (c.tipo === 'sondaggio'){
+      var op = c.opzioni === 'club'
+        ? '<div class="avS">' + Object.keys(SQUADRE).map(function(k){ return '<span>' + esc(SQUADRE[k].club) + '</span>'; }).join('') + '</div>'
+        : '<p style="color:var(--grigio)"><em>Risposta libera.</em></p>';
+      return eb + '<h2 class="avM__t">' + esc(c.domanda) + '</h2>' + op
+        + (c.form ? '<p><a class="avL" href="' + esc(c.form) + '" target="_blank" rel="noopener">Rispondi al sondaggio ↗</a></p>'
+                  : '<div class="avM__seg"><b>Link al Google Form in arrivo dagli admin.</b><br>Qui comparirà il pulsante «Rispondi al sondaggio».</div>')
+        + '<div class="avM__foot">Si vota fino al 23 dicembre. I risultati si svelano nella casella del 24. 🤫</div>';
+    }
+    if (c.tipo === 'stat'){
+      var st = STAT[c.stat];
+      if (GIORNATE === null) return eb + '<h2 class="avM__t">' + st.titolo + '</h2><p>Sto caricando le giornate…</p>';
+      var P = partite(), res = P.length ? st.calc(P) : null;
+      return eb + '<h2 class="avM__t">' + st.titolo + '</h2>'
+        + (res ? '<div class="avM__big">' + res.big + '</div><p>' + res.txt + '</p>'
+               : '<p>Ancora pochi dati: la casella si riempie man mano che la redazione pubblica le giornate.</p>')
+        + '<div class="avM__foot">Calcolato in automatico sulle ' + (GIORNATE||[]).length + ' giornate commentate nel sito' + (ERR_G ? ' (dati non aggiornati: errore di caricamento)' : '') + '.</div>';
+    }
+    return eb + '<h2 class="avM__t">' + esc(c.titolo || '') + '</h2>' + testoAdmin(c);
+  }
+
+  /* ---------- vista ---------- */
+  function avvento(){
+    var oggi = giornoOggi();
+    var prev = ANTEPRIMA ? '<div class="av__prev"><b>Anteprima</b> Simula il giorno: <select data-avsim>'
+      + Array.from({length:26}, function(_, i){ return '<option value="' + i + '"' + (i === SIM ? ' selected' : '') + '>' + (i ? i + ' dicembre' : 'prima del 1°') + '</option>'; }).join('')
+      + '</select><button data-avreset>Richiudi tutte</button></div>' : '';
+    var dischi = ORDINE.map(function(g){
+      var c = AV_CASELLE[g-1], ok = g <= oggi, vista = viste.indexOf(g) >= 0;
+      var cl = 'avD ' + (ok ? 'avD--ok ' + (vista ? 'avD--vista' : (g === oggi ? 'avD--oggi' : '')) : 'avD--chiusa');
+      return '<button class="' + cl + '" data-avg="' + g + '" ' + (ok ? '' : 'aria-disabled="true"') + ' title="' + (ok ? 'Apri la casella ' + g : 'Si apre il ' + g + ' dicembre') + '">'
+        + '<span class="avD__n">' + g + '</span>'
+        + (ok && vista ? '<span class="avD__i">' + ICO[c.tipo] + '</span><span class="avD__k">' + NOME[c.tipo] + '</span>' : (ok ? '<span class="avD__k">apri</span>' : '<span class="avD__i" style="opacity:.5">🔒</span>'))
+        + '</button>';
+    }).join('');
+    var modal = APERTA ? '<div class="avM" data-avclose><div class="avM__c"><button class="avM__x" data-avclose aria-label="Chiudi">×</button>' + contenuto(AV_CASELLE[APERTA-1]) + '</div></div>' : '';
+    return '<div class="av"><div class="av__hd"><span class="eyebrow">Dicembre 2026</span><h1 class="title">Il calendario dell\'Avvento</h1>'
+      + '<div class="av__fest" aria-hidden="true">🎄 ⚽ 🎁 ⚽ 🎄</div>'
+      + '<p class="lede">Dal 1° al 25 dicembre si apre una casella al giorno: quiz, sondaggi, le GIF dei fantallenatori e il Babbo Natale segreto. Niente sbirciate.</p></div>' + prev
+      + '<div class="av__grid">' + dischi + '</div>'
+      + '<p class="av__note">' + (oggi ? 'Caselle aperte: ' + oggi + ' su 25.' : 'La prima casella si apre il 1° dicembre.') + '</p>' + modal + '</div>';
+  }
+
+  /* ---------- eventi ---------- */
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('[data-avg],[data-avclose],[data-avq],[data-avreset]');
+    if (!el) return;
+    if (el.hasAttribute('data-avclose') && (e.target === el || el.classList.contains('avM__x'))){ APERTA = null; render(); return; }
+    if (el.hasAttribute('data-avg')){
+      var g = +el.getAttribute('data-avg'); if (g > giornoOggi()) return;
+      APERTA = g; if (viste.indexOf(g) < 0){ viste.push(g); salva(); } render(); return;
+    }
+    if (el.hasAttribute('data-avq') && APERTA && !RISPOSTE[APERTA]){ RISPOSTE[APERTA] = el.getAttribute('data-avq'); render(); return; }
+    if (el.hasAttribute('data-avreset')){ viste = []; RISPOSTE = {}; salva(); render(); }
+  });
+  document.addEventListener('change', function(e){
+    if (e.target.hasAttribute && e.target.hasAttribute('data-avsim')){ SIM = +e.target.value; APERTA = null; render(); }
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && APERTA){ APERTA = null; render(); } });
+  window.addEventListener('hashchange', function(){ APERTA = null; });
+
+  /* tab dopo la Home */
+  TABS.splice(1, 0, {id:'avvento', nome:'🎄 Avvento', corto:'🎄', vista:avvento});
+  render();
+})();
+</script>
+<!-- ===================== FINE AVVENTO ===================== -->
 
 <!-- ===================== HALLOWEEN 🎃 (temporaneo) =====================
      Tema horror + decorazioni + caccia alle 10 zucche (solo sito: Home,
