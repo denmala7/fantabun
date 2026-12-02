@@ -818,7 +818,6 @@ caricaGiornate().then(()=>{const n=location.hash.split('/')[1];if(n)setTimeout((
 verificaRedattore();
 </script>
 
-
 <!-- ===================== AVVENTO 🎄 (temporaneo) =====================
      Calendario dell'avvento, solo da guardare: aggiunge il tab «Avvento»
      con 25 caselle (1–25 dicembre), si apre una casella al giorno.
@@ -876,7 +875,7 @@ verificaRedattore();
 <script>
 (function(){
   if (typeof TABS === 'undefined' || typeof render !== 'function') return;  /* solo nel sito, non nell'asta */
-  var ANTEPRIMA = true;
+  var ANTEPRIMA = false;
   var INIZIO = new Date('2026-12-01T00:00:00+01:00');
   var FINE   = new Date('2027-01-07T00:00:00+01:00');
   var ora = Date.now();
@@ -891,25 +890,25 @@ verificaRedattore();
     {g:1,  tipo:'babbo', titolo:'Babbo Natale segreto', testo:'Ho ho ho, Fantallenatori! 🎅\nQuest\'anno Babbo Natale ha deciso di affidarsi a voi… ma niente regali da comprare: il dono sarà fatto con le vostre mani e testa (e la vostra cattiveria).\n\nCliccate qui ➡️ https://www.drawnames.it/t/yQcc67o ed estraete il fantallenatore a cui toccherà la vostra cartolina segreta.\n\nLa cartolina può essere quello che volete: una foto, un meme, un disegno, ma anche solo una frase, un aneddoto, un ricordo o un insulto ben confezionato. Non deve essere per forza affettuosa… anzi 😏\n\n📅 La consegna sarà il **15 dicembre**, quando si aprirà la casella con il link per caricare le cartoline: fino a quel giorno avete tempo per prepararvi. E mi raccomando: acqua in bocca!'},
     {g:2,  tipo:'quiz', domande:[{"d": "Quale squadra ha lasciato in panchina due difensori che hanno segnato entrambi, mentre al loro posto giocavano due titolari da 5?", "o": ["Tartuca", "Civetta", "Istrice", "Bruco"], "ok": "Civetta"}, {"d": "Quale squadra ha perso una partita nonostante il capitano avesse segnato 4 gol?", "o": ["Giraffa", "Oca", "Nicchio", "Onda"], "ok": "Nicchio"}]},
     {g:3,  tipo:'sondaggio', domanda:"Chi pensi vincerà il Fantabun?", opzioni:'club', form:'https://forms.gle/7PY3nBLRSxu6swjp8'},
-    {g:4,  tipo:'gif', contrada:'Giraffa', gif:'img/avvento/manzester_city.mp4'},
-    {g:5,  tipo:'gif', contrada:'Nicchio', gif:'img/avvento/legralume.mp4'},
+    {g:4,  tipo:'gif', contrada:'Giraffa', gif:'avvento/manzester_city.mp4'},
+    {g:5,  tipo:'gif', contrada:'Nicchio', gif:'avvento/legralume.mp4'},
     {g:6,  tipo:'sondaggio', domanda:"Chi pensi arriverà ultimo?", opzioni:'club', form:'https://forms.gle/VsPpGtNL29b33xxA9'},
     {g:7,  tipo:'quiz', domande:[{"d": "Quale squadra ha lasciato 25 punti in panchina e ne ha messi 11 in campo, pareggiando una partita che avrebbe vinto 4-2?", "o": ["Oca", "Selva", "Leocorno", "Civetta"], "ok": "Oca"}, {"d": "Quale squadra ha vinto 3-0 alla prima giornata, senza subire nemmeno un gol?", "o": ["Nicchio", "Giraffa", "Onda", "Istrice"], "ok": "Istrice"}]},
-    {g:8,  tipo:'gif', contrada:'Leocorno', gif:'img/avvento/da_rio.mp4'},
-    {g:9,  tipo:'gif', contrada:'Onda', gif:'img/avvento/willwaukee_bucks_fc.mp4'},
-    {g:10, tipo:'gif', contrada:'Oca', gif:'img/avvento/newkirk_plaza.mp4'},
+    {g:8,  tipo:'gif', contrada:'Leocorno', gif:'avvento/da_rio.mp4'},
+    {g:9,  tipo:'gif', contrada:'Onda', gif:'avvento/willwaukee_bucks_fc.mp4'},
+    {g:10, tipo:'gif', contrada:'Oca', gif:'avvento/newkirk_plaza.mp4'},
     {g:11, tipo:'sondaggio', domanda:"Qual è il giocatore più forte attualmente nella rosa di un Fantallenatore?", opzioni:'libera', form:'https://forms.gle/i3VTrkoWVJMsdTz2A'},
     {g:12, tipo:'quiz', domande:[{"d": "Quale squadra ha messo per tre giornate lo stesso capitano, preso in giro da tutti, e poi l'ha visto segnare appena gli ha tolto la fascia lasciandolo in panchina?", "o": ["Istrice", "Onda", "Tartuca", "Leocorno"], "ok": "Onda"}, {"d": "Quale squadra ha giocato una partita in otto?", "o": ["Bruco", "Selva", "Giraffa", "Nicchio"], "ok": "Giraffa"}]},
-    {g:13, tipo:'gif', contrada:'Selva', gif:'img/avvento/los_miedosos.mp4'},
+    {g:13, tipo:'gif', contrada:'Selva', gif:'avvento/los_miedosos.mp4'},
     {g:14, tipo:'sondaggio', domanda:"Qual è il giocatore più scarso nella rosa di un Fantallenatore?", opzioni:'libera', form:'https://forms.gle/iFRLPcbz5cA3nErv6'},
     {g:15, tipo:'babbo', titolo:'Consegna delle cartoline', testo:'È il momento della consegna! 📬\n\nCaricate la vostra cartolina qui ➡️ https://padlet.com/federicabonalume/babbo-natale-segreto-fantabun-s025my663av76zud1sw4\n\nClicca sul pulsante **Pubblica** in fondo a destra.\n\nDue regole d\'oro:\n1. Nel titolo del post (MATERIA) scrivete da chi e per chi è la cartolina (es. “Da Denis per Legralume”).\n2. Non preoccupatevi se non vedete quelle degli altri: gli elfi le custodiscono fino a Natale 🧝\n\nRitardatari, Babbo Natale vi osserva 👀'},
     {g:16, tipo:'quiz', domande:[{"d": "Quale squadra ha lasciato in panchina un giocatore autore di una tripletta, che le avrebbe fatto vincere la partita 5-4?", "o": ["Selva", "Oca", "Civetta", "Istrice"], "ok": "Selva"}, {"d": "Quale squadra ha avuto un capitano che con una tripletta ha fatto da solo 19 punti?", "o": ["Leocorno", "Onda", "Bruco", "Nicchio"], "ok": "Bruco"}]},
-    {g:17, tipo:'gif', contrada:'Bruco', gif:'img/avvento/i_bagassi.mp4'},
+    {g:17, tipo:'gif', contrada:'Bruco', gif:'avvento/i_bagassi.mp4'},
     {g:18, tipo:'sondaggio', domanda:"Qual è la cosa che odi di più in questo Fantacalcio?", opzioni:'libera', form:'https://forms.gle/YjQ8JJGRkNBxqi2m9'},
-    {g:19, tipo:'gif', contrada:'Tartuca', gif:'img/avvento/los_caninos.mp4'},
+    {g:19, tipo:'gif', contrada:'Tartuca', gif:'avvento/los_caninos.mp4'},
     {g:20, tipo:'quiz', domande:[{"d": "Quale squadra ha giocato la giornata 6 con entrambi gli attaccanti titolari senza voto?", "o": ["Tartuca", "Leocorno", "Civetta", "Bruco"], "ok": "Leocorno"}, {"d": "Quale squadra ha avuto un giocatore che nella stessa partita ha fatto gol, due assist e sbagliato un rigore?", "o": ["Tartuca", "Giraffa", "Oca", "Selva"], "ok": "Tartuca"}]},
-    {g:21, tipo:'gif', contrada:'Istrice', gif:'img/avvento/notthingatto_forest.mp4'},
-    {g:22, tipo:'gif', contrada:'Civetta', gif:'img/avvento/avvoltoi.mp4'},
+    {g:21, tipo:'gif', contrada:'Istrice', gif:'avvento/notthingatto_forest.mp4'},
+    {g:22, tipo:'gif', contrada:'Civetta', gif:'avvento/avvoltoi.mp4'},
     {g:23, tipo:'stat', stat:'pdg'},
     {g:24, tipo:'pagellone', titolo:'I risultati dei sondaggi', testo:'', aiuto:'i risultati dei 5 sondaggi (caselle 3, 6, 11, 14, 18), presi dalle risposte dei Google Form.'},
     {g:25, tipo:'natale', titolo:'Le cartoline di Natale', testo:'Buon Natale, Fantallenatori! 🎄\n\nGli elfi hanno consegnato tutto: ecco le vostre cartoline segrete ➡️ https://padlet.com/federicabonalume/babbo-natale-segreto-fantabun-s025my663av76zud1sw4\n\nScorretele, ridete, commuovetevi o offendetevi: adesso sapete anche chi ve le ha mandate, quindi preparatevi alle vendette 😏\n\nAuguri dagli Admin del Fantabun! 🎅'}
